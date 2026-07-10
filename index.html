@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>Solaris — Simulasi Tata Surya 3D</title>
+<meta name="description" content="Simulasi Tata Surya 3D interaktif berbasis Three.js dengan data astronomi nyata." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+
+  <!-- ===================== LOADING SCREEN ===================== -->
+  <div id="loading-screen">
+    <div class="loading-inner">
+      <div class="loading-logo">SOLARIS</div>
+      <div class="loading-sub">Simulasi Tata Surya 3D</div>
+      <div class="loading-bar-track"><div id="loading-bar"></div></div>
+      <div id="loading-text" class="loading-text">Menyusun ruang angkasa...</div>
+    </div>
+  </div>
+
+  <!-- ===================== 3D CANVAS ===================== -->
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- ===================== TOP BAR ===================== -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark">☉</span>
+      <span class="brand-text">SOLARIS</span>
+    </div>
+
+    <nav id="nav-buttons">
+      <button class="nav-btn active" data-panel="home">Home</button>
+      <button class="nav-btn" data-panel="explore">Explore</button>
+      <button class="nav-btn" data-panel="planets">Planet List</button>
+      <button class="nav-btn" data-panel="timeline">Timeline</button>
+      <button class="nav-btn" data-panel="gallery">Gallery</button>
+      <button class="nav-btn" data-panel="about">About</button>
+      <button class="nav-btn" data-panel="settings">Settings</button>
+    </nav>
+
+    <div class="top-right">
+      <input id="search-input" type="text" placeholder="Cari planet..." autocomplete="off" />
+      <button id="audio-toggle" class="icon-btn" title="Audio">🔈</button>
+      <button id="fullscreen-toggle" class="icon-btn" title="Fullscreen">⛶</button>
+    </div>
+  </header>
+
+  <!-- ===================== HUD ===================== -->
+  <div id="hud">
+    <div class="hud-block hud-left">
+      <div class="hud-row"><span>📅</span><b id="hud-date">—</b></div>
+      <div class="hud-row"><span>🕐</span><b id="hud-time">—</b></div>
+      <div class="hud-row"><span>🎯</span><b id="hud-selected">—</b></div>
+      <div class="hud-row"><span>📷</span><b id="hud-camdist">—</b></div>
+    </div>
+    <div class="hud-block hud-right">
+      <div class="hud-row"><b id="hud-fps">60 FPS</b></div>
+      <div class="hud-row"><b id="hud-speed">x1</b></div>
+      <canvas id="compass-canvas" width="72" height="72"></canvas>
+    </div>
+  </div>
+
+  <canvas id="minimap-canvas" width="140" height="140"></canvas>
+
+  <div id="tooltip"></div>
+  <div id="egg-banner"></div>
+
+  <!-- ===================== TIMELINE DOCK ===================== -->
+  <div id="timeline-dock">
+    <button id="reset-camera-btn" class="icon-btn" title="Reset Kamera">⟲</button>
+    <button id="sun-btn" class="icon-btn" title="Fokus Matahari">☉</button>
+    <button id="play-pause-btn" class="icon-btn play-btn" title="Play/Pause">❚❚</button>
+    <div id="speed-buttons"></div>
+  </div>
+
+  <!-- ===================== INFO PANEL ===================== -->
+  <aside id="info-panel" class="side-panel">
+    <button id="info-panel-close" class="panel-close">✕</button>
+    <div id="info-content" class="panel-body"></div>
+  </aside>
+
+  <!-- ===================== PLANET LIST PANEL ===================== -->
+  <aside id="planet-list-panel" class="side-panel left-panel">
+    <div class="panel-header">Daftar Planet</div>
+    <div class="panel-body planet-list-body"></div>
+  </aside>
+
+  <!-- ===================== GALLERY PANEL ===================== -->
+  <aside id="gallery-panel" class="side-panel left-panel">
+    <div class="panel-header">Galeri</div>
+    <div class="panel-body gallery-body"></div>
+  </aside>
+
+  <!-- ===================== ABOUT PANEL ===================== -->
+  <aside id="about-panel" class="side-panel left-panel">
+    <div class="panel-header">Tentang</div>
+    <div class="panel-body about-body"></div>
+  </aside>
+
+  <!-- ===================== SETTINGS PANEL ===================== -->
+  <aside id="settings-panel" class="side-panel left-panel">
+    <div class="panel-header">Pengaturan</div>
+    <div class="panel-body settings-body"></div>
+  </aside>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
